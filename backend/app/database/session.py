@@ -25,11 +25,10 @@ settings = get_settings()
 
 
 def _build_connect_args() -> dict:
-    """Dialect-specific connection args for SQLite or Neon PostgreSQL."""
+    """Dialect-specific connection args for SQLite or PostgreSQL."""
     if settings.is_sqlite:
         return {"check_same_thread": False}
     return {
-        "sslmode": "require",
         "connect_timeout": settings.db_connect_timeout,
     }
 

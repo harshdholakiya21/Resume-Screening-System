@@ -1,0 +1,42 @@
+databases:
+  - name: candidateai-db
+    plan: free
+    databaseName: resume_ai
+    user: resume_ai_user
+
+services:
+  - type: web
+    name: candidateai-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python -m app.database.ready_db --if-empty && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DB_AUTO_CREATE_TABLES
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: candidateai-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: http://localhost:5173,http://127.0.0.1:5173
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: LLM_GROUNDED_ONLY
+        value: "true"
+      - key: LLM_EXTRACTION_ENABLED
+        value: "false"
+      - key: USE_SEMANTIC_MATCHING
+        value: "true"

@@ -27,10 +27,11 @@ def normalize_database_url(url: str) -> str:
 
     parsed = urlparse(trimmed)
     query = parse_qs(parsed.query, keep_blank_values=True)
+    host = (parsed.hostname or "").lower()
 
-    # Neon requires SSL; default if missing
+    # Neon requires SSL; other hosts (e.g. Render internal Postgres) work best with prefer by default
     if "sslmode" not in query:
-        query["sslmode"] = ["require"]
+        query["sslmode"] = ["require" if "neon.tech" in host else "prefer"]
 
     # channel_binding can break psycopg2 — pooler endpoint is preferred for serverless
     query.pop("channel_binding", None)
@@ -60,6 +61,7 @@ class Settings(BaseSettings):
     host: str = "0.0.0.0"
     port: int = 8000
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origin_regex: str = ""
 
     # Database — defaults to local SQLite for out-of-the-box dev; set Neon URL in .env for Postgres
     database_url: str = Field(
