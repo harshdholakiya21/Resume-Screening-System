@@ -1,0 +1,217 @@
+/* Match Report Panel — full-screen overlay with rich candidate match data */
+
+.mrp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.mrp-panel {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mrp-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #f8faff 0%, #f0f4ff 100%);
+}
+
+.mrp-header > div:first-child { flex: 1 }
+
+.mrp-candidate-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 2px;
+}
+
+.mrp-job-title {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.mrp-overall-badge {
+  color: #fff;
+  font-weight: 800;
+  font-size: 22px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.mrp-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s;
+  align-self: flex-start;
+}
+.mrp-close:hover { background: #f1f5f9; color: #475569 }
+
+.mrp-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mrp-section { display: flex; flex-direction: column; gap: 8px }
+
+.mrp-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* Score bars */
+.mrp-score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mrp-score-label {
+  width: 160px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.mrp-bar-track {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mrp-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.mrp-score-value {
+  width: 38px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Two-column layout */
+.mrp-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Skill tags */
+.mrp-tag-list { display: flex; flex-wrap: wrap; gap: 6px }
+
+.mrp-tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.mrp-tag-match { background: #dcfce7; color: #166534 }
+.mrp-tag-miss  { background: #fee2e2; color: #991b1b }
+.mrp-tag-infer { background: #ede9fe; color: #5b21b6 }
+
+/* Recommendations */
+.mrp-recs {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mrp-recs li {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* Coverage rings */
+.mrp-coverage-grid {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.mrp-coverage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mrp-coverage-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mrp-coverage-inner {
+  width: 54px;
+  height: 54px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.mrp-coverage-label {
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .mrp-two-col { grid-template-columns: 1fr }
+  .mrp-score-label { width: 110px }
+}

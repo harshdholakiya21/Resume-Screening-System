@@ -1,0 +1,188 @@
+/* Job Form Modal — create / edit job with AI JD parser */
+
+.jfm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(3px);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.jfm-modal {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.jfm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.jfm-header h2 { margin: 0; font-size: 18px; color: #1e293b; font-weight: 700 }
+
+.jfm-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+.jfm-close:hover { background: #f1f5f9; color: #475569 }
+
+/* Tabs */
+.jfm-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 12px 24px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.jfm-tab {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+.jfm-tab:hover { color: #6366f1; background: #f8faff }
+.jfm-tab.active { color: #6366f1; border-bottom-color: #6366f1; background: #f8faff }
+
+/* Body */
+.jfm-body { flex: 1; overflow-y: auto; padding: 20px 24px }
+
+.jfm-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px }
+
+.jfm-label { font-size: 13px; font-weight: 600; color: #374151 }
+
+.jfm-input,
+.jfm-textarea {
+  padding: 9px 12px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  font-family: inherit;
+  transition: border-color 0.15s;
+  outline: none;
+}
+.jfm-input:focus,
+.jfm-textarea:focus { border-color: #6366f1 }
+
+.jfm-textarea { resize: vertical; min-height: 80px }
+.jfm-jd-area { min-height: 200px; font-family: monospace; font-size: 13px }
+
+.jfm-row { display: flex; gap: 16px }
+.jfm-field-half { flex: 1 }
+
+/* Skill editor */
+.jfm-skill-editor { margin-bottom: 16px }
+
+.jfm-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  min-height: 44px;
+  align-items: center;
+  transition: border-color 0.15s;
+}
+.jfm-skill-tags:focus-within { border-color: #6366f1 }
+
+.jfm-skill-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #f8faff;
+  border: 1.5px solid #c7d2fe;
+  font-size: 12px;
+  font-weight: 500;
+  color: #3730a3;
+}
+
+.jfm-tag-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 14px;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.1s;
+}
+.jfm-tag-remove:hover { color: #ef4444 }
+
+.jfm-skill-input {
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #1e293b;
+  background: transparent;
+  min-width: 140px;
+  flex: 1;
+}
+
+/* JD tab */
+.jfm-jd-tab { display: flex; flex-direction: column; gap: 12px }
+
+.jfm-hint { font-size: 13px; color: #64748b; margin: 0; line-height: 1.5 }
+.jfm-error { color: #dc2626; font-size: 13px; margin: 0 }
+
+.jfm-manual-tab { display: flex; flex-direction: column }
+
+/* Footer */
+.jfm-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.jfm-btn {
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+.jfm-btn:disabled { opacity: 0.5; cursor: not-allowed }
+
+.jfm-btn-primary {
+  background: #6366f1;
+  color: #fff;
+}
+.jfm-btn-primary:hover:not(:disabled) { background: #4f46e5 }
+
+.jfm-btn-ghost {
+  background: #f1f5f9;
+  color: #475569;
+}
+.jfm-btn-ghost:hover { background: #e2e8f0 }

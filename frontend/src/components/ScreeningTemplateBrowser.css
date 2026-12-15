@@ -1,0 +1,213 @@
+/* Screening template browser — dataset-powered role selection */
+
+.stb { display: flex; flex-direction: column; gap: 16px }
+
+.stb-toast {
+  position: fixed;
+  top: 72px;
+  right: 24px;
+  background: #1e293b;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 800;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.stb-dataset-banner {
+  display: grid;
+  grid-template-columns: repeat(3, auto) 1fr;
+  gap: 16px 24px;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #f0f4ff 0%, #ede9fe 100%);
+  border: 1.5px solid #c7d2fe;
+  border-radius: 14px;
+}
+
+.stb-dataset-stat { display: flex; flex-direction: column }
+.stb-ds-num { font-size: 22px; font-weight: 800; color: #4f46e5 }
+.stb-ds-label { font-size: 12px; color: #64748b; font-weight: 500 }
+
+.stb-dataset-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.stb-workflow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.stb-wf-step {
+  font-size: 13px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+.stb-wf-step.active { color: #4f46e5; font-weight: 700 }
+.stb-wf-arrow { color: #cbd5e1; font-size: 12px }
+
+.stb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.stb-input,
+.stb-select {
+  padding: 8px 12px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+.stb-input { flex: 1; min-width: 180px }
+.stb-input-sm { flex: 0 1 160px; min-width: 120px }
+.stb-input:focus,
+.stb-select:focus { border-color: #6366f1 }
+
+.stb-result-count {
+  font-size: 13px;
+  color: #64748b;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.stb-error { color: #dc2626; font-size: 14px; margin: 0 }
+.stb-loading { color: #64748b; font-size: 14px; text-align: center; padding: 24px }
+
+.stb-empty {
+  text-align: center;
+  padding: 32px;
+  color: #64748b;
+  border: 2px dashed #e2e8f0;
+  border-radius: 12px;
+}
+
+.stb-list { display: flex; flex-direction: column; gap: 10px }
+
+.stb-card {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.stb-card:hover { border-color: #c7d2fe; box-shadow: 0 2px 12px rgba(99,102,241,0.08) }
+.stb-card.expanded { border-color: #6366f1 }
+
+.stb-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.stb-company {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6366f1;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.stb-role-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 4px 0 8px;
+}
+
+.stb-badges { display: flex; flex-wrap: wrap; gap: 5px }
+
+.stb-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.stb-badge-type { background: #dbeafe; color: #1d4ed8 }
+.stb-badge-domain { background: #ede9fe; color: #5b21b6 }
+.stb-badge-exp { background: #fef3c7; color: #92400e }
+.stb-badge-loc { background: #f1f5f9; color: #64748b }
+
+.stb-card-actions { display: flex; gap: 8px; flex-shrink: 0 }
+
+.stb-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+.stb-btn:disabled { opacity: 0.6; cursor: not-allowed }
+.stb-btn-primary { background: #6366f1; color: #fff }
+.stb-btn-primary:hover:not(:disabled) { background: #4f46e5 }
+.stb-btn-ghost {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  color: #475569;
+}
+
+.stb-skills-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.stb-skill {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 500;
+}
+.stb-skill-more { background: #f1f5f9; color: #64748b }
+.stb-skill-raw { background: #f1f5f9; color: #475569 }
+.stb-skill-norm { background: #ede9fe; color: #5b21b6 }
+
+.stb-expanded {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.stb-exp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stb-exp-grid h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #94a3b8;
+  margin: 0 0 8px;
+}
+
+.stb-skill-list { display: flex; flex-wrap: wrap; gap: 5px }
+.stb-onto-ver { font-size: 11px; color: #94a3b8; margin: 8px 0 0 }
+.stb-sheet { font-size: 12px; color: #94a3b8; margin: 10px 0 0 }
+
+@media (max-width: 720px) {
+  .stb-dataset-banner { grid-template-columns: 1fr 1fr }
+  .stb-exp-grid { grid-template-columns: 1fr }
+  .stb-card-top { flex-direction: column }
+}

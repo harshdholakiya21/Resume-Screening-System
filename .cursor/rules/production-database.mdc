@@ -1,0 +1,21 @@
+---
+description: Production deployment — use Alembic migrations, not auto-create tables
+alwaysApply: true
+---
+
+# Production database (Neon PostgreSQL)
+
+Before deploying to production, **remind the user**:
+
+1. Set `DB_AUTO_CREATE_TABLES=false` in production `.env` (never rely on `create_all` in prod).
+2. Run Alembic migrations against the Neon **pooler** URL with `sslmode=require`:
+
+```bash
+cd backend
+alembic revision --autogenerate -m "initial"
+alembic upgrade head
+```
+
+3. `DATABASE_URL` must use `postgresql+psycopg2://...?sslmode=require` and the `*-pooler` host.
+
+Dev-only: `DB_AUTO_CREATE_TABLES=true` is acceptable locally; production must use migrations.

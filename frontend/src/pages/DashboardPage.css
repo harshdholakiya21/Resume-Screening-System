@@ -1,0 +1,246 @@
+/* Dashboard Page */
+
+.db-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Header */
+.db-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.db-title { font-size: 26px; font-weight: 800; color: #1e293b; margin: 0 0 4px }
+.db-sub { font-size: 14px; color: #64748b; margin: 0 }
+
+.db-status-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+}
+
+.db-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.db-dot.green { background: #10b981; box-shadow: 0 0 6px #10b98166 }
+.db-dot.red   { background: #ef4444; box-shadow: 0 0 6px #ef444466 }
+.db-dot.gray  { background: #94a3b8 }
+.db-dot-label { font-size: 13px; font-weight: 500; color: #475569 }
+
+/* Stats row */
+.db-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.db-workflow-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, #f0f4ff, #f8fafc);
+  border: 1.5px solid #c7d2fe;
+  border-radius: 12px;
+}
+
+.db-wf-step {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+.db-wf-arrow {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.db-stat-card {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  border-top: 4px solid;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  transition: box-shadow 0.15s;
+}
+.db-stat-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07) }
+
+.db-stat-icon { font-size: 22px }
+.db-stat-value { font-size: 28px; font-weight: 800; line-height: 1 }
+.db-stat-label { font-size: 12px; color: #64748b; font-weight: 500 }
+
+/* Quick actions */
+.db-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.db-action-card {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.db-action-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+  transform: translateY(-2px);
+}
+.db-action-card-secondary:hover { border-color: #10b981 }
+
+.db-action-icon { font-size: 28px }
+.db-action-title { font-size: 15px; font-weight: 700; color: #1e293b }
+.db-action-sub { font-size: 12px; color: #64748b }
+
+/* Intelligence grid */
+.db-intel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.db-intel-card {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.db-intel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 14px;
+}
+
+.db-empty-row { color: #94a3b8; font-size: 13px; margin: 0 }
+
+/* Skill bars */
+.db-skill-bars { display: flex; flex-direction: column; gap: 7px }
+
+.db-skill-row { display: flex; align-items: center; gap: 8px }
+
+.db-skill-name {
+  width: 110px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-skill-track {
+  flex: 1;
+  height: 7px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.db-skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.db-skill-cnt { width: 28px; text-align: right; font-size: 12px; color: #94a3b8 }
+
+/* Domain pills */
+.db-domain-pills { display: flex; flex-wrap: wrap; gap: 7px }
+
+.db-domain-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1.5px solid;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.db-domain-name { font-weight: 600 }
+.db-domain-count { opacity: 0.7 }
+.db-domain-pct { opacity: 0.6; font-size: 11px }
+
+/* Ontology */
+.db-ontology-stats { display: flex; flex-direction: column; gap: 8px }
+
+.db-onto-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.db-onto-key { font-size: 12px; color: #64748b; text-transform: capitalize }
+.db-onto-val { font-size: 13px; font-weight: 600; color: #1e293b }
+
+/* System row */
+.db-system-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.db-sys-card {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.db-sys-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8 }
+
+.db-sys-value { font-size: 16px; font-weight: 700; color: #1e293b }
+.db-sys-value.green { color: #059669 }
+.db-sys-value.red { color: #dc2626 }
+
+.db-sys-sub { font-size: 12px; color: #94a3b8 }
+.db-sys-error { font-size: 12px; color: #dc2626 }
+
+@media (max-width: 900px) {
+  .db-stat-row,
+  .db-actions { grid-template-columns: 1fr 1fr }
+  .db-intel-grid { grid-template-columns: 1fr }
+  .db-system-row { grid-template-columns: 1fr }
+}
+
+@media (max-width: 540px) {
+  .db-stat-row,
+  .db-actions { grid-template-columns: 1fr }
+}

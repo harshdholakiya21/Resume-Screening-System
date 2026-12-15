@@ -1,0 +1,641 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Extraction Results Panel — modern, clean design
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Root ───────────────────────────────────────────────────────────────── */
+.ip-root {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────────── */
+.ip-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ip-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ip-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ip-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ip-conf-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ip-conf-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Confidence bar ─────────────────────────────────────────────────────── */
+.conf-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.conf-bar-track {
+  width: 72px;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.conf-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.conf-bar-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  min-width: 30px;
+}
+
+/* ── Badge ──────────────────────────────────────────────────────────────── */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.ui-badge.default { background: #f1f5f9; color: #64748b; }
+.ui-badge.success { background: #dcfce7; color: #166534; }
+.ui-badge.warn    { background: #fef3c7; color: #92400e; }
+.ui-badge.info    { background: #dbeafe; color: #1e40af; }
+.ui-badge.infer   { background: #fce7f3; color: #9d174d; }
+
+/* ── Collapsible section ────────────────────────────────────────────────── */
+.ip-section {
+  border-bottom: 1px solid #f1f5f9;
+  background: #fff;
+}
+
+.ip-section-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.ip-section-header:hover {
+  background: #f8fafc;
+}
+
+.ip-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex: 1;
+}
+
+.ip-chevron {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.ip-section-body {
+  padding: 4px 20px 16px;
+}
+
+/* ── Personal grid ──────────────────────────────────────────────────────── */
+.ip-personal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.ip-personal-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.ip-personal-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.ip-personal-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.ip-personal-value {
+  font-size: 13px;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ip-personal-link {
+  font-size: 13px;
+  color: #3b82f6;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ip-personal-link:hover { text-decoration: underline; }
+
+.ip-headline {
+  font-size: 12px;
+  color: #475569;
+  white-space: normal;
+}
+
+/* ── Summary ────────────────────────────────────────────────────────────── */
+.ip-summary {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #334155;
+  margin: 0;
+}
+
+/* ── Domains ────────────────────────────────────────────────────────────── */
+.ip-domain-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.domain-chip {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+/* ── Skills ─────────────────────────────────────────────────────────────── */
+.ip-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.ip-skill-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ip-skill-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0 0 8px;
+}
+
+.ip-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--chip-color) 12%, white);
+  color: color-mix(in srgb, var(--chip-color) 80%, #1e293b);
+  border: 1px solid color-mix(in srgb, var(--chip-color) 25%, white);
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Experience timeline ────────────────────────────────────────────────── */
+.ip-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 20px;
+}
+
+.ip-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.ip-timeline-item {
+  position: relative;
+  padding: 0 0 16px 18px;
+}
+
+.ip-timeline-dot {
+  position: absolute;
+  left: -20px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6366f1;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #6366f1;
+}
+
+.ip-timeline-content {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.ip-record-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+
+.ip-record-role {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.ip-record-company {
+  font-size: 12px;
+  color: #6366f1;
+  font-weight: 600;
+}
+
+.ip-record-date {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 2px 0 6px;
+}
+
+.ip-bullets {
+  margin: 6px 0;
+  padding-left: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.ip-bullets li { margin-bottom: 3px; }
+
+.ip-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.tech-chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  text-transform: capitalize;
+}
+
+/* ── Education ──────────────────────────────────────────────────────────── */
+.ip-edu-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.ip-edu-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ip-edu-degree {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 3px;
+}
+
+.ip-edu-meta {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0 0 5px;
+}
+
+/* ── Projects grid ──────────────────────────────────────────────────────── */
+.ip-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.ip-project-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.ip-project-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 3px;
+}
+
+.ip-project-date {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 0 0 6px;
+}
+
+.ip-project-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0 0 8px;
+}
+
+/* ── Text preview ───────────────────────────────────────────────────────── */
+.ip-preview-wrap {
+  background: #fff;
+  border-top: 1px solid #f1f5f9;
+}
+
+.ip-preview-toggle {
+  width: 100%;
+  text-align: left;
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  transition: color 0.15s;
+}
+
+.ip-preview-toggle:hover { color: #1e293b; }
+
+.ip-preview-body {
+  padding: 0 20px 16px;
+  font-size: 11px;
+  font-family: "Fira Mono", "Cascadia Code", monospace;
+  line-height: 1.7;
+  color: #475569;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin: 0 20px 16px;
+}
+
+/* ── Audit panel ────────────────────────────────────────────────────────── */
+.ip-audit-wrap {
+  background: #fff;
+  border-top: 1px solid #f1f5f9;
+}
+
+.ip-audit-toggle {
+  width: 100%;
+  text-align: left;
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  transition: color 0.15s;
+}
+
+.ip-audit-toggle:hover,
+.ip-audit-toggle.open { color: #6366f1; }
+
+.ip-audit-body {
+  padding: 0 16px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.ip-audit-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.ip-audit-card-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #6366f1;
+  margin: 0 0 8px;
+}
+
+.ip-audit-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.ip-audit-kv span:nth-child(odd) {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.ip-audit-rejected {
+  font-size: 11px;
+  color: #b45309;
+  margin: 6px 0 0;
+  word-break: break-word;
+}
+
+.ip-audit-suppressed {
+  font-size: 11px;
+  color: #6366f1;
+  margin: 4px 0 0;
+  word-break: break-word;
+}
+
+.quality-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.quality-score {
+  font-size: 11px;
+  color: #475569;
+  margin-left: 4px;
+}
+
+/* Section confidence grid */
+.ip-section-conf-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.ip-section-conf-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.ip-section-conf-item > span:first-child {
+  width: 90px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+/* Section detection pills */
+.ip-section-detected-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ip-section-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.ip-section-pill.found   { background: #dcfce7; color: #166534; }
+.ip-section-pill.missing { background: #f1f5f9; color: #94a3b8; }
+
+/* Ontology match block */
+.ont-match-block {
+  margin-bottom: 10px;
+}
+
+.ont-match-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 6px;
+}
+
+.ont-count {
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.ont-match-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ont-match-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.ont-name   { color: #1e293b; font-weight: 500; }
+.ont-conf   { background: #e0e7ff; color: #4338ca; font-size: 10px; padding: 1px 5px; border-radius: 4px; }
+.ont-via    { color: #b45309; font-size: 10px; }
+
+.show-more-btn {
+  background: none;
+  border: none;
+  font-size: 11px;
+  color: #6366f1;
+  cursor: pointer;
+  padding: 4px 0;
+  font-weight: 600;
+}
+
+.show-more-btn:hover { text-decoration: underline; }
